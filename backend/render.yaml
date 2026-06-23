@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: academia-pulse-api
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --timeout 120
+    envVars:
+      - key: ACADEMIA_USERNAME
+        sync: false
+      - key: ACADEMIA_PASSWORD
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: SCRAPE_INTERVAL_MINUTES
+        value: "60"
+      - key: FRONTEND_URL
+        value: "https://academia-pulse.vercel.app"
